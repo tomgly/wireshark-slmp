@@ -57,9 +57,9 @@ Open **Edit > Preferences > Protocols > SLMP** to configure additional TCP/UDP p
 
 ## Documentation
 
-- [Supported Protocols and Commands](docs/SUPPORTED.md)
-- [Display Filters](docs/FILTERS.md)
-- [Architecture](docs/ARCHITECTURE.md)
+- [Supported Protocols and Commands](https://github.com/tomgly/wireshark-slmp/blob/main/docs/SUPPORTED.md)
+- [Display Filters](https://github.com/tomgly/wireshark-slmp/blob/main/docs/FILTERS.md)
+- [Architecture](https://github.com/tomgly/wireshark-slmp/blob/main/docs/ARCHITECTURE.md)
 
 ## Credits
 
