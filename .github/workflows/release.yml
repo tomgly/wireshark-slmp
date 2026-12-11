@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create ZIP
+        run: |
+          zip -r wireshark-slmp.zip \
+            slmp_init.lua \
+            wireshark-slmp/*.lua \
+            README.md \
+            LICENSE \
+            LICENSES/ \
+            -x '*/SLMP_Rev05.lua' '*/SLMP_com_Rev05.lua'
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" \
+            wireshark-slmp.zip \
+            --title "${{ github.ref_name }}" \
+            --generate-notes

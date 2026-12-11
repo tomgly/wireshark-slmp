@@ -1,0 +1,15 @@
+# CLPA official dissector files
+SLMP_Rev05.lua
+SLMP_com_Rev05.lua
+
+# Release archives
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor files
+.vscode/
+.idea/
