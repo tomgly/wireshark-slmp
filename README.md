@@ -31,7 +31,13 @@ No compilation or additional software is required.
 4. Place the files in your Wireshark directory as shown below.
 5. Restart Wireshark.
 
-Windows example (`%APPDATA%\Wireshark`):
+Wireshark directories (Windows):
+
+- Personal: `%APPDATA%\Wireshark`
+- Global: `C:\Program Files\Wireshark`
+
+> [!IMPORTANT]
+> Install in only one of the above locations, not both.
 
 ```text
 Wireshark/
