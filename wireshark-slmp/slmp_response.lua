@@ -7,10 +7,7 @@ function M.register(proto, original)
         word = ProtoField.uint16('slmp.b.read_word','data',base.HEX),
         bit = ProtoField.uint8('slmp.b.read_bit','data',base.HEX),
     }
-    local all = {}
-    for _,field in pairs(original) do all[#all+1] = field end
-    for _,field in pairs(f) do all[#all+1] = field end
-    proto.fields = all
+    proto.fields = f
     return f
 end
 local function values(b,h,q,res,f)

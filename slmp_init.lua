@@ -1,5 +1,6 @@
 -- Entry point: place this file in Personal Lua Plugins.
-local root = Dir.personal_config_path() .. '/wireshark-slmp/'
+local plugin_dir = assert(debug.getinfo(1, 'S').source:match('^@(.+[/\\])'))
+local root = plugin_dir .. '../wireshark-slmp/'
 local function module(name)
     return assert(loadfile(root .. name, 't'))()
 end
@@ -28,7 +29,10 @@ env.require = function(name)
     return require(name)
 end
 local function official(name)
-    return assert(loadfile(root .. name, 't', env))()
+    local file = assert(io.open(root .. name, 'rb'))
+    local source = file:read('*a')
+    file:close()
+    return assert(load(source, '@' .. root .. name, 't', env))()
 end
 env.dofile = function(name)
     if name == 'plugins/SLMP_com_Rev05.lua' then return official('SLMP_com_Rev05.lua') end
